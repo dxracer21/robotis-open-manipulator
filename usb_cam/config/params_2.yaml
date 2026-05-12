@@ -1,0 +1,50 @@
+# [카메라 하드웨어 제어 가이드]
+# 1. 본 설정 파일의 수치는 노드 실행 시 v4l2 시스템 콜(ioctl)을 통해 
+#    카메라 하드웨어 레지스터에 직접 쓰여집니다. (usb_cam_node.cpp 참조)
+#
+# 2. 값 적용 로직:
+#    - 정수형(int): -1로 설정 시 하드웨어의 현재 값을 유지하며, 0 이상의 값은 강제로 적용됨.
+#    - 논리형(bool): false 설정 시 수동(Manual) 모드로 전환되며, 관련 수동 제어값이 주입됨.
+#
+# 3. 주의사항: 
+#    - autoexposure를 false로 둘 경우, 반드시 exposure 값을 적절히 낮게(예: 156) 유지해야 
+#      30 FPS 프레임 드랍을 방지할 수 있습니다.
+#    - 본 YAML에서 지원하지 않는 기능은 별도 v4l2-ctl 명령이 필요함.
+#      아래 항목은 드라이버 코드 제약으로 YAML 설정이 불가능하므로, 노드 실행 전 터미널에서 직접 실행:
+#      한번 적용하면 다시 실행 안해도 됩니다.
+#       v4l2-ctl --device=/dev/video2 --set-ctrl=power_line_frequency=2
+
+camera2:
+    ros__parameters:
+      video_device: "/dev/v4l/by-id/usb-Global_Shutter_Camera_Global_Shutter_Camera_01.00.00-video-index0"
+      framerate: 30.0
+      io_method: "mmap"
+      frame_id: "camera2"
+      pixel_format: "yuyv"
+      av_device_format: "YUV422P"
+      image_width: 640
+      image_height: 480
+      camera_name: "global_s"
+      camera_info_url: "package://usb_cam/config/camera2_info.yaml"
+
+      # --- User Controls ---
+      brightness: 50         # range: -64 to 64 (Default: 0)
+      contrast: 0            # range: 0-95 (Default: 0)
+      saturation: 56         # range: 0-255 (Default: 56)
+      sharpness: 0           # range: 0-7 (Default: 0)
+      gain: 0                # range: 0-1023 (Default: 0)
+
+      # --- White Balance ---
+      # true: white_balance_automatic=1, false: white_balance_automatic=0
+      auto_white_balance: true
+      white_balance: 4600    # range: 2800-6500 (Default: 4600)
+
+      # --- Exposure ---
+      # true: auto_exposure=3 (Aperture Priority), false: auto_exposure=1 (Manual)
+      autoexposure: true
+      exposure: 156          # range: 1-10000 (Default: 156)
+
+      # --- Focus ---
+      # true: focus_automatic_continuous=1, false: focus_automatic_continuous=0
+      autofocus: false
+      focus: 0               # range: 0-1023 (Default: 0)

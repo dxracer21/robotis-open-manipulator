@@ -1,0 +1,16 @@
+yolo_coord_transform_node:
+  ros__parameters:
+    yolo_topic: "/yolo/detections"
+    output_topic: "/target_workspace_coord"
+    target_class_ids: [40, 41]  # 40 is 'wine glass', 41 is 'cup' in COCO dataset
+    z_offset: 0.15           # Height offset added to the Z coordinate (in meters)
+    frame_id: "base_link"    # Frame ID for the output PointStamped message
+    
+    # 3x3 Perspective Transform Matrix (Homography)
+    # Flattned 1D array of 9 elements (row-major order)
+    # Default is Identity matrix. You must calibrate and replace this!
+    transform_matrix: [
+      -0.0000204450,  0.0005934080,    0.0429903,
+      0.0006244405,   -0.0000100939,   -0.2013084,
+      0.0,         0.0,        1.0
+    ]

@@ -1,0 +1,33 @@
+# 노트북 내장 웹캠 파라미터
+
+webcam:
+    ros__parameters:
+      video_device: "/dev/video0"
+      framerate: 30.0
+      io_method: "mmap"
+      frame_id: "webcam"
+      pixel_format: "yuyv"
+      av_device_format: "YUV422P"
+      image_width: 320
+      image_height: 240
+      camera_name: "webcam"
+      camera_info_url: ""
+
+      # --- User Controls ---
+      brightness: 0     # default=0,  range: -64~64
+      contrast: 50      # default=50, range: 0~100
+      saturation: 64    # default=64, range: 0~100
+      sharpness: 50     # default=50, range: 0~100
+      gain: 0           # default=0,  range: 0~128
+
+      # --- White Balance ---
+      auto_white_balance: true
+      white_balance: 4600
+
+      # --- Exposure ---
+      autoexposure: true
+      exposure: 156
+
+      # --- Focus ---
+      autofocus: true
+      focus: 0
